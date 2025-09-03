@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mon Portfolio</title>
+  <style>
+    /* --- Style général --- */
+    body, html {
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", sans-serif;
+      color: white;
+      height: 100%;
+      overflow-x: hidden;
+    }
+
+    /* --- Fond avec image + effet dégradé --- */
+    body {
+      background: url('https://images.unsplash.com/photo-1503264116251-35a269479413?auto=format&fit=crop&w=1400&q=80') no-repeat center center/cover;
+      position: relative;
+    }
+    body::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 0;
+    }
+
+    /* --- Menu déroulant en haut à droite --- */
+    nav {
+      position: fixed;
+      top: 20px;
+      right: 30px;
+      z-index: 10;
+    }
+    .menu {
+      background: rgba(0, 0, 0, 0.7);
+      border-radius: 8px;
+      padding: 10px 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .menu:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+    .menu-items {
+      display: none;
+      position: absolute;
+      right: 0;
+      margin-top: 10px;
+      background: rgba(0, 0, 0, 0.85);
+      border-radius: 8px;
+      padding: 10px 0;
+    }
+    .menu-items a {
+      display: block;
+      padding: 10px 20px;
+      text-decoration: none;
+      color: white;
+      transition: 0.3s;
+    }
+    .menu-items a:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* --- Accueil --- */
+    .hero {
+      position: relative;
+      z-index: 1;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      animation: fadeIn 2s ease-in-out;
+    }
+    .hero h1 {
+      font-size: 4rem;
+      margin: 0;
+      animation: slideDown 1.5s ease-in-out;
+    }
+    .hero p {
+      font-size: 1.5rem;
+      margin-top: 10px;
+      opacity: 0.8;
+      animation: fadeIn 3s ease-in-out;
+    }
+    .btn {
+      margin-top: 20px;
+      padding: 12px 25px;
+      background: #ff9800;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: #e68900;
+      transform: scale(1.05);
+    }
+
+    /* --- Animations --- */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideDown {
+      from { transform: translateY(-50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Menu -->
+  <nav>
+    <div class="menu" onclick="toggleMenu()">☰ Menu</div>
+    <div class="menu-items" id="menuItems">
+      <a href="#accueil">Accueil</a>
+      <a href="#projets">Projets</a>
+      <a href="#competences">Compétences</a>
+      <a href="#cv">Mon CV</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- Accueil -->
+  <section class="hero" id="accueil">
+    <h1>Bienvenue sur mon Portfolio</h1>
+    <p>Découvrez mes projets, compétences et parcours.</p>
+    <button class="btn">Voir mes projets</button>
+  </section>
+
+  <script>
+    function toggleMenu() {
+      const menu = document.getElementById("menuItems");
+      menu.style.display = (menu.style.display === "block") ? "none" : "block";
+    }
+  </script>
+</body>
+</html>
